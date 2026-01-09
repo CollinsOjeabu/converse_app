@@ -1,65 +1,72 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { CompanionCard } from "@/components/library/CompanionCard";
+import { RecentLessons } from "@/components/dashboard/RecentLessons";
+import { PromoCard } from "@/components/dashboard/PromoCard";
+
+const ACTIVE_COMPANIONS = [
+  {
+    id: "1",
+    name: "Neura the Brainy Explorer",
+    topic: "Neural Network of the Brain",
+    subject: "Science",
+    duration: "45 mins"
+  },
+  {
+    id: "9",
+    name: "Countsy the Number Wizard",
+    topic: "Derivatives & Integrals",
+    subject: "Maths",
+    duration: "30 mins"
+  },
+  {
+    id: "3",
+    name: "Verba the Vocabulary Builder",
+    topic: "English Literature",
+    subject: "Language",
+    duration: "30 mins"
+  }
+];
+
+export default function DashboardPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="min-h-screen bg-background py-10 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-10">
+
+        {/* Header */}
+        <h1 className="text-3xl font-bold text-brand-text-dark">Dashboard</h1>
+
+        {/* Top Section: Active Companions */}
+        <section>
+          {/* Grid: 3 columns strict on lg+ matching design */}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:gap-8">
+            {ACTIVE_COMPANIONS.map((companion) => (
+              <CompanionCard
+                key={companion.id}
+                id={companion.id}
+                name={companion.name}
+                topic={companion.topic}
+                subject={companion.subject}
+                duration={companion.duration}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Bottom Section: Split View */}
+        <section className="grid grid-cols-1 gap-8 lg:grid-cols-3 min-h-[600px]">
+          {/* Left Column: Recent Lessons (Span 2) */}
+          <div className="lg:col-span-2 h-full">
+            <RecentLessons />
+          </div>
+
+          {/* Right Column: Promo Card (Span 1) */}
+          <div className="h-full">
+            <PromoCard />
+          </div>
+        </section>
+
+      </div>
     </div>
   );
 }
